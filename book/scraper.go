@@ -257,6 +257,9 @@ func NewChapterFromURL(url, linkName string, configs []*ScrapeConfig, index int,
 			var wg sync.WaitGroup
 
 			threads := config.Threads
+			if threads < -1 || threads == 0 {
+				log.Fatalf("threads must be -1 or a positive integer, got %d", threads)
+			}
 			if threads == -1 {
 				threads = len(links)
 			}

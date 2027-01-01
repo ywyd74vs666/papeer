@@ -126,6 +126,10 @@ var getCmd = &cobra.Command{
 			return errors.New("cannot use threads option if depth/selector is not specified")
 		}
 
+		if cmd.Flags().Changed("threads") && (getOpts.threads < -1 || getOpts.threads == 0) {
+			return fmt.Errorf("threads must be -1 or a positive integer, got %d", getOpts.threads)
+		}
+
 		if cmd.Flags().Changed("use-link-name") && getOpts.depth == 0 && len(getOpts.Selector) == 0 {
 			return errors.New("cannot use use-link-name option if depth/selector is not specified")
 		}
